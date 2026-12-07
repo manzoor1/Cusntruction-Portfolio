@@ -69,6 +69,7 @@ DATABASE_URL=<Supabase transaction-pooler URI on port 6543>
 SUPABASE_STORAGE=1
 SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_STORAGE_BUCKET=project-images
+SUPABASE_S3_ENDPOINT=<endpoint copied from Supabase Storage S3 settings>
 SUPABASE_S3_ACCESS_KEY_ID=<Supabase Storage S3 access key>
 SUPABASE_S3_SECRET_ACCESS_KEY=<Supabase Storage S3 secret>
 SUPABASE_S3_REGION=<region shown in Supabase Storage S3 settings>

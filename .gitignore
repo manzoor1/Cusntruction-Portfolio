@@ -14,6 +14,7 @@ staticfiles/
 /*.pdf
 /logo.jpeg
 /WhatsApp Image *.jpeg
+/aceess key.txt
 
 # Frontend
 frontend/node_modules/

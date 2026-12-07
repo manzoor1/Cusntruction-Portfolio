@@ -41,7 +41,7 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 if os.getenv("SUPABASE_STORAGE", "0") == "1":
     project_url = os.environ["SUPABASE_URL"].rstrip("/")
-    project_ref = project_url.removeprefix("https://").split(".")[0]
+    project_host = project_url.removeprefix("https://").removeprefix("http://").split("/")[0]
     bucket = os.environ["SUPABASE_STORAGE_BUCKET"]
     INSTALLED_APPS += ["storages"]
     STORAGES = {
@@ -51,12 +51,12 @@ if os.getenv("SUPABASE_STORAGE", "0") == "1":
                 "access_key": os.environ["SUPABASE_S3_ACCESS_KEY_ID"],
                 "secret_key": os.environ["SUPABASE_S3_SECRET_ACCESS_KEY"],
                 "bucket_name": bucket,
-                "endpoint_url": f"{project_url}/storage/v1/s3",
+                "endpoint_url": os.environ["SUPABASE_S3_ENDPOINT"].rstrip("/"),
                 "region_name": os.environ["SUPABASE_S3_REGION"],
                 "addressing_style": "path",
                 "signature_version": "s3v4",
                 "querystring_auth": False,
-                "custom_domain": f"{project_ref}.supabase.co/storage/v1/object/public/{bucket}",
+                "custom_domain": f"{project_host}/storage/v1/object/public/{bucket}",
                 "url_protocol": "https:",
                 "file_overwrite": False,
             },
