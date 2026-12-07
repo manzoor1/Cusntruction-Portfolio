@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+backend/.venv/
+.venv/
+media/
+staticfiles/
+.env
+.env.*
+!.env.example
+
+# Original company source documents and chat attachments (keep the app logo copy)
+/*.pdf
+/logo.jpeg
+/WhatsApp Image *.jpeg
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vercel/
+backend/.vercel/
+.vercel/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
