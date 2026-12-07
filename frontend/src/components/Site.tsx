@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {ArrowDown,ArrowRight,Construction,Factory,HardHat,MapPin,Menu,Phone,PlugZap,PanelsTopLeft,Sun,X,Zap} from 'lucide-react';
 import {api} from '../api';import type {Project,Stats,TeamRole,Tool} from '../types';import logo from '../assets/logo.jpeg';
 import msmePhoto from '../assets/msme.jpg';
