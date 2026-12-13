@@ -16,3 +16,31 @@
 .about-points li{font-size:12px;font-weight:700;color:#303333}
 .about-points li:before{content:'•';color:#ff6a00;font-size:18px;margin-right:8px}
 @media(max-width:650px){.hero-photo{object-position:58% center;opacity:.72}.about{grid-template-columns:1fr;gap:28px}.about-image{min-height:260px;aspect-ratio:1.25}.about-copy h2{font-size:54px}}
+
+/* Larger brand header and admin-uploaded project photo carousel */
+.nav{height:88px}
+.brand{gap:16px;font-size:25px}
+.brand img{width:62px;height:56px}
+.about-image{padding:0}
+.about-slide-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease}
+.carousel-control{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff75;border-radius:50%;display:grid;place-items:center;background:#111518b8;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.carousel-control:hover{background:#ff6a00;transform:translateY(-50%) scale(1.06)}
+.carousel-prev{left:14px}
+.carousel-next{right:14px}
+.carousel-dots{position:absolute;z-index:2;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:20px;background:#111518a8}
+.carousel-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff90;cursor:pointer;transition:width .2s,background .2s}
+.carousel-dot.active{width:23px;border-radius:8px;background:#ff8a16}
+.carousel-count{position:absolute;z-index:2;top:14px;left:14px;padding:6px 9px;border-radius:2px;background:#111518b8;color:#fff;font-size:10px;letter-spacing:.12em}
+@media(max-width:650px){.nav{height:72px}.nav-links{top:72px}.brand{gap:10px;font-size:18px}.brand img{width:48px;height:43px}}
+
+/* Match each service card to its numbered public illustration. */
+.service-card{position:relative;isolation:isolate;overflow:hidden;background:#f6f5f2}
+.service-card::before{content:"";position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;opacity:.88;transition:transform .45s ease,opacity .3s ease;pointer-events:none}
+.service-card>*{position:relative;z-index:1}
+.service-card:hover::before{transform:scale(1.035);opacity:1}
+.service-card-1::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/01-piling-foundations.png')}
+.service-card-2::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/02-mms-modules.png')}
+.service-card-3::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/03-dc-ac-cabling.png')}
+.service-card-4::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/04-terminations-equipment.png')}
+.service-card-5::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/05-earthing-lightning-arrestor.png')}
+.service-card-6::before{background-image:linear-gradient(90deg,rgba(246,245,242,.97) 0%,rgba(246,245,242,.9) 48%,rgba(246,245,242,.62) 100%),url('/06-transmission-substations.png')}
