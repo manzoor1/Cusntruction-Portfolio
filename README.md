@@ -47,7 +47,7 @@ Build for production with `npm run build`.
 
 ### Supabase setup
 
-1. Create a Supabase project and a Storage bucket named `project-images`. Set the bucket to **Public** so approved portfolio images can be displayed without signed URLs.
+1. Create a Supabase project and a Storage bucket. Set the bucket to **Public** so approved portfolio images can be displayed without signed URLs. Set `SUPABASE_STORAGE_BUCKET` to the exact bucket ID shown in Supabase (the working local configuration currently uses `Project image`).
 2. In Storage settings, enable S3 Protocol and create an access key and secret. Keep both values private.
 3. In **Connect**, copy the **Transaction pooler** PostgreSQL URI for the Vercel backend. It should use port `6543`; URL-encode special characters in the database password.
 
@@ -68,7 +68,7 @@ DJANGO_CORS_ALLOWED_ORIGINS=https://<your-frontend>.vercel.app
 DATABASE_URL=<Supabase transaction-pooler URI on port 6543>
 SUPABASE_STORAGE=1
 SUPABASE_URL=https://<project-ref>.supabase.co
-SUPABASE_STORAGE_BUCKET=project-images
+SUPABASE_STORAGE_BUCKET=Project image
 SUPABASE_S3_ENDPOINT=<endpoint copied from Supabase Storage S3 settings>
 SUPABASE_S3_ACCESS_KEY_ID=<Supabase Storage S3 access key>
 SUPABASE_S3_SECRET_ACCESS_KEY=<Supabase Storage S3 secret>

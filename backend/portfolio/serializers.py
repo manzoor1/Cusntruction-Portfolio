@@ -15,7 +15,9 @@ class ProjectSerializer(serializers.ModelSerializer):
         if value < 0: raise serializers.ValidationError("Capacity cannot be negative.")
         return value
     def validate_image(self, value):
-        if value and value.size > 5 * 1024 * 1024: raise serializers.ValidationError("Image must be smaller than 5 MB.")
+        # Vercel's standard function request body limit is 4.5 MB. Leave room
+        # for multipart boundaries and the other project fields in the request.
+        if value and value.size > 4 * 1024 * 1024: raise serializers.ValidationError("Image must be 4 MB or smaller.")
         return value
 class TeamRoleSerializer(serializers.ModelSerializer):
     class Meta: model = TeamRole; fields = ["role", "count", "order"]

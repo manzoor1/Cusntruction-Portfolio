@@ -39,7 +39,8 @@ STATICFILES_DIRS = [BASE_DIR / "portfolio" / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-if os.getenv("SUPABASE_STORAGE", "0") == "1":
+SUPABASE_STORAGE_ENABLED = os.getenv("SUPABASE_STORAGE", "1" if os.getenv("VERCEL") else "0") == "1"
+if SUPABASE_STORAGE_ENABLED:
     project_url = os.environ["SUPABASE_URL"].rstrip("/")
     project_host = project_url.removeprefix("https://").removeprefix("http://").split("/")[0]
     bucket = os.environ["SUPABASE_STORAGE_BUCKET"]
